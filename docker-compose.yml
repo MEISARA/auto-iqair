@@ -1,0 +1,38 @@
+services:
+  auto-iqair:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - TZ=${TZ:-Asia/Bangkok}
+      - PORT=${PORT:-3000}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - IQAIR_LAT=${IQAIR_LAT:-}
+      - IQAIR_LNG=${IQAIR_LNG:-}
+      - IQAIR_ZOOM_LEVEL=${IQAIR_ZOOM_LEVEL:-}
+      - IQAIR_LOCATION_NAME=${IQAIR_LOCATION_NAME:-}
+      - IQAIR_STATION_URL=${IQAIR_STATION_URL:-}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - CRON_SCHEDULES=${CRON_SCHEDULES:-}
+      - CRON_TIMEZONE=${CRON_TIMEZONE:-Asia/Bangkok}
+    networks:
+      - iqair-network
+      - proxy-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${PORT:-3000}/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+networks:
+  iqair-network:
+    driver: bridge
+  proxy-net:
+    name: proxy-net
+    external: true

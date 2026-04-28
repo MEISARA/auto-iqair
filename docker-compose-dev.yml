@@ -1,0 +1,28 @@
+services:
+  auto-iqair-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    environment:
+      - NODE_ENV=development
+      - TZ=${TZ:-Asia/Bangkok}
+      - PORT=${PORT:-3000}
+      - IQAIR_LAT=${IQAIR_LAT}
+      - IQAIR_LNG=${IQAIR_LNG}
+      - IQAIR_ZOOM_LEVEL=${IQAIR_ZOOM_LEVEL}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - CRON_SCHEDULES=${CRON_SCHEDULES}
+      - CRON_TIMEZONE=${CRON_TIMEZONE:-Asia/Bangkok}
+      - IQAIR_STATION_URL=${IQAIR_STATION_URL}
+    networks:
+      - iqair-dev-network
+
+networks:
+  iqair-dev-network:
+    driver: bridge
